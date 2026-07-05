@@ -4,6 +4,30 @@ A desktop AI assistant with voice commands, web search, file management, and fac
 
 ---
 
+## 🧩 Multi-Agent Architecture
+
+PAUL routes each command through a lightweight dispatcher that classifies 
+intent (keyword/regex matching) and hands it to the right specialized handler:
+
+- **Vision Agent** — Captures the screen (PIL `ImageGrab`) or an uploaded 
+  image and sends it to a Gemini vision model for description, OCR, and 
+  visual Q&A.
+- **Researcher Agent** — Pulls live web results via the Tavily Search API 
+  and injects them as context before generating a synthesized answer.
+- **Coder Agent** — Uses a dedicated system prompt tuned for programming 
+  help, debugging, and code explanation.
+
+Each agent is a role-specific persona (distinct system prompt) built on a 
+shared LLM backend (Groq primary, Gemini fallback, with automatic 
+model-failover if one is rate-limited or unavailable). Deterministic 
+system tasks — opening apps, folder operations, volume/shutdown control — 
+are handled directly via OS calls and never touch the LLM, keeping those 
+actions fast and free.
+
+A **command parser** also detects compound voice commands (e.g. *"open 
+Chrome and search cats"*) and splits them into an ordered batch, executing 
+each step and reporting success/failure individually.
+
 ## Features
 
 - Voice Commands (Wake word: "PAUL")
