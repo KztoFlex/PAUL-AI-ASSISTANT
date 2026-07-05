@@ -79,7 +79,7 @@ PAUL/
 **1. Clone the repository**
 ```bash
 git clone https://github.com/KztoFlex/PAUL-AI-ASSISTANT.git
-cd PAUL
+cd PAUL-AI-ASSISTANT
 ```
 
 **2. Create and activate virtual environment**
