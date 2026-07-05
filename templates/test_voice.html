@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice Test - PAUL</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #1a1a1a;
+            color: #fff;
+        }
+        .test-box {
+            background: #2c2c2c;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            border: 1px solid #444;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 5px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+            background: #333;
+        }
+        .success { color: #51cf66; }
+        .error { color: #ff6b6b; }
+        .info { color: #88ccff; }
+    </style>
+</head>
+<body>
+    <h1>🎤 PAUL Voice Recognition Test</h1>
+    
+    <div class="test-box">
+        <h2>1. Browser Compatibility Check</h2>
+        <div id="browser-check" class="status">Checking...</div>
+    </div>
+    
+    <div class="test-box">
+        <h2>2. Microphone Permission Test</h2>
+        <button onclick="testMicrophone()">Request Microphone Access</button>
+        <div id="mic-status" class="status">Click button to test</div>
+    </div>
+    
+    <div class="test-box">
+        <h2>3. Speech Recognition Test</h2>
+        <button onclick="startListening()">Start Listening</button>
+        <button onclick="stopListening()">Stop Listening</button>
+        <div id="recognition-status" class="status">Not started</div>
+        <div id="transcript" class="status" style="min-height: 60px;">
+            <strong>What you say will appear here...</strong>
+        </div>
+    </div>
+    
+    <div class="test-box">
+        <h2>4. Text-to-Speech Test</h2>
+        <button onclick="testSpeech()">Test Speech Output</button>
+        <div id="speech-status" class="status">Click button to test</div>
+    </div>
+
+    <script>
+        let recognition;
+        let isListening = false;
+
+        // 1. Check browser compatibility
+        window.onload = function() {
+            const browserCheck = document.getElementById('browser-check');
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            const SpeechSynthesis = window.speechSynthesis;
+            
+            let html = '';
+            
+            if (SpeechRecognition) {
+                html += '<div class="success">✓ Speech Recognition: Supported</div>';
+            } else {
+                html += '<div class="error">✗ Speech Recognition: NOT Supported</div>';
+                html += '<div class="error">Please use Chrome, Edge, or Safari</div>';
+            }
+            
+            if (SpeechSynthesis) {
+                html += '<div class="success">✓ Text-to-Speech: Supported</div>';
+            } else {
+                html += '<div class="error">✗ Text-to-Speech: NOT Supported</div>';
+            }
+            
+            html += '<div class="info">Browser: ' + navigator.userAgent.split(' ').pop() + '</div>';
+            
+            browserCheck.innerHTML = html;
+            
+            // Initialize recognition
+            if (SpeechRecognition) {
+                recognition = new SpeechRecognition();
+                recognition.continuous = true;
+                recognition.lang = 'en-US';
+                recognition.interimResults = true;
+                
+                recognition.onresult = (event) => {
+                    let transcript = '';
+                    for (let i = event.resultIndex; i < event.results.length; i++) {
+                        transcript += event.results[i][0].transcript + ' ';
+                    }
+                    document.getElementById('transcript').innerHTML = 
+                        '<strong>You said:</strong><br>' + transcript;
+                };
+                
+                recognition.onerror = (event) => {
+                    document.getElementById('recognition-status').innerHTML = 
+                        '<div class="error">Error: ' + event.error + '</div>';
+                    if (event.error === 'not-allowed') {
+                        document.getElementById('recognition-status').innerHTML += 
+                            '<div class="error">Microphone permission denied! Please allow microphone access in browser settings.</div>';
+                    }
+                };
+                
+                recognition.onstart = () => {
+                    document.getElementById('recognition-status').innerHTML = 
+                        '<div class="success">Listening... Speak now!</div>';
+                };
+                
+                recognition.onend = () => {
+                    if (isListening) {
+                        document.getElementById('recognition-status').innerHTML = 
+                            '<div class="info">Recognition stopped</div>';
+                        isListening = false;
+                    }
+                };
+            }
+        };
+
+        // 2. Test microphone access
+        async function testMicrophone() {
+            const status = document.getElementById('mic-status');
+            status.innerHTML = '<div class="info">Requesting microphone access...</div>';
+            
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                status.innerHTML = '<div class="success">✓ Microphone access granted!</div>';
+                stream.getTracks().forEach(track => track.stop());
+            } catch (error) {
+                status.innerHTML = '<div class="error">✗ Microphone access denied: ' + error.message + '</div>' +
+                    '<div class="error">Please check browser settings and allow microphone access.</div>';
+            }
+        }
+
+        // 3. Start listening
+        function startListening() {
+            if (!recognition) {
+                alert('Speech recognition not supported in this browser');
+                return;
+            }
+            
+            try {
+                isListening = true;
+                recognition.start();
+                document.getElementById('recognition-status').innerHTML = 
+                    '<div class="info">Starting recognition...</div>';
+            } catch (e) {
+                document.getElementById('recognition-status').innerHTML = 
+                    '<div class="error">Error starting: ' + e.message + '</div>';
+            }
+        }
+
+        // Stop listening
+        function stopListening() {
+            if (recognition && isListening) {
+                isListening = false;
+                recognition.stop();
+            }
+        }
+
+        // 4. Test speech output
+        function testSpeech() {
+            const status = document.getElementById('speech-status');
+            
+            if (!window.speechSynthesis) {
+                status.innerHTML = '<div class="error">Text-to-speech not supported</div>';
+                return;
+            }
+            
+            status.innerHTML = '<div class="info">Speaking...</div>';
+            
+            const utterance = new SpeechSynthesisUtterance('Hello! I am PAUL, your personal AI assistant. Voice recognition is working correctly.');
+            utterance.rate = 1.0;
+            utterance.pitch = 1.0;
+            utterance.volume = 1.0;
+            
+            utterance.onend = () => {
+                status.innerHTML = '<div class="success">✓ Speech output working!</div>';
+            };
+            
+            utterance.onerror = (e) => {
+                status.innerHTML = '<div class="error">Speech error: ' + e.error + '</div>';
+            };
+            
+            window.speechSynthesis.speak(utterance);
+        }
+    </script>
+</body>
+</html>

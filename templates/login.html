@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>P.A.U.L. Login</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:linear-gradient(135deg,#000,#1a1a1a,#2c2c2c);display:flex;justify-content:center;align-items:center;min-height:100vh;color:#fff}.login-container{background:linear-gradient(to bottom right,#1a1a1a,#0a0a0a);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:60px 40px;width:100%;max-width:450px;box-shadow:0 25px 50px rgba(0,0,0,.5),0 0 40px rgba(0,123,255,.1);backdrop-filter:blur(10px)}.logo-section{text-align:center;margin-bottom:50px}.logo-icon{width:80px;height:80px;margin:0 auto 20px;background:linear-gradient(145deg,#007bff,#0056b3);border-radius:50%;display:flex;justify-content:center;align-items:center;box-shadow:0 10px 30px rgba(0,123,255,.3)}.logo-icon svg{filter:drop-shadow(0 0 5px rgba(255,255,255,.5))}.title{font-size:2.5rem;font-weight:700;margin-bottom:10px;background:linear-gradient(135deg,#fff,#a8a8a8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}.subtitle{font-size:.95rem;color:rgba(255,255,255,.6)}.form-group{margin-bottom:25px}.form-group label{display:block;margin-bottom:8px;font-size:.95rem;color:rgba(255,255,255,.8);font-weight:500}.form-group input{width:100%;padding:12px 16px;border:1px solid rgba(255,255,255,.2);border-radius:10px;background:rgba(255,255,255,.05);color:#fff;font-size:1rem;transition:all .3s}.form-group input:focus{outline:0;border-color:#007bff;background:rgba(255,255,255,.1);box-shadow:0 0 20px rgba(0,123,255,.2)}.form-group input::placeholder{color:rgba(255,255,255,.4)}.login-button{width:100%;padding:14px;background:linear-gradient(135deg,#007bff,#0056b3);border:none;border-radius:10px;color:#fff;font-size:1rem;font-weight:600;cursor:pointer;transition:all .3s;box-shadow:0 10px 25px rgba(0,123,255,.3),inset 0 -2px 5px rgba(0,86,179,.7);margin-top:10px}.login-button:hover{transform:translateY(-2px);box-shadow:0 15px 35px rgba(0,123,255,.4),inset 0 -2px 5px rgba(0,86,179,.7)}.login-button:active{transform:translateY(0);box-shadow:0 5px 15px rgba(0,123,255,.3),inset 0 -2px 5px rgba(0,86,179,.7)}.remember-section{display:flex;align-items:center;gap:8px;margin-bottom:25px;font-size:.9rem;color:rgba(255,255,255,.6)}.remember-section input[type=checkbox]{width:16px;height:16px;cursor:pointer;accent-color:#007bff}.error-message{background:rgba(220,53,69,.1);border:1px solid rgba(220,53,69,.3);color:#ff6b6b;padding:12px 16px;border-radius:8px;margin-bottom:20px;font-size:.9rem;display:none}.error-message.show{display:block}.info-message{background:rgba(0,123,255,.1);border:1px solid rgba(0,123,255,.3);color:#88ccff;padding:12px 16px;border-radius:8px;margin-bottom:20px;font-size:.9rem;font-weight:500}.loading{display:none;text-align:center;color:#88ccff;margin-top:10px}.loading.show{display:block}.login-tabs{display:flex;gap:10px;margin-bottom:30px}.tab-button{flex:1;padding:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);color:rgba(255,255,255,.6);border-radius:8px;cursor:pointer;font-weight:500;transition:all .3s}.tab-button.active{background:linear-gradient(135deg,#007bff,#0056b3);color:#fff;border-color:#007bff}.tab-button:hover{border-color:#007bff}.login-section{display:none}.login-section.active{display:block}.tab-content{animation:fadeIn .3s ease-in}@keyframes fadeIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="logo-section">
+            <div class="logo-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" fill="white" viewBox="0 0 16 16">
+                    <path d="M6.5 6a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5h-3z"/>
+                    <path d="M5.5.5a.5.5 0 0 0-1 0V2A2.5 2.5 0 0 0 2 4.5H.5a.5.5 0 0 0 0 1H2v1H.5a.5.5 0 0 0 0 1H2v1H.5a.5.5 0 0 0 0 1H2v1H.5a.5.5 0 0 0 0 1H2A2.5 2.5 0 0 0 4.5 14v1.5a.5.5 0 0 0 1 0V14h1v1.5a.5.5 0 0 0 1 0V14h1v1.5a.5.5 0 0 0 1 0V14h1v1.5a.5.5 0 0 0 1 0V14a2.5 2.5 0 0 0 2.5-2.5h1.5a.5.5 0 0 0 0-1H14v-1h1.5a.5.5 0 0 0 0-1H14v-1h1.5a.5.5 0 0 0 0-1H14v-1h1.5a.5.5 0 0 0 0-1H14A2.5 2.5 0 0 0 11.5 2V.5a.5.5 0 0 0-1 0V2h-1V.5a.5.5 0 0 0-1 0V2h-1V.5a.5.5 0 0 0-1 0V2h-1V.5zm1 4.5h3A1.5 1.5 0 0 1 11 6.5v3A1.5 1.5 0 0 1 9.5 11h-3A1.5 1.5 0 0 1 5 9.5v-3A1.5 1.5 0 0 1 6.5 5z"/>
+                </svg>
+            </div>
+            <h1 class="title">PAUL</h1>
+            <p class="subtitle">Personal AI Universal Lexicon</p>
+        </div>
+
+
+        <div class="error-message" id="errorMessage" {% if error %}style="display: block;"{% endif %}>{{ error }}</div>
+
+        <div class="login-tabs">
+            <button type="button" class="tab-button active" id="passwordTab" onclick="switchTab('password')">Password Login</button>
+            <button type="button" class="tab-button" id="faceTab" onclick="switchTab('face')">Face Login</button>
+        </div>
+
+        <!-- Password Login Section -->
+        <div class="login-section active" id="passwordSection">
+            <form id="loginForm" method="POST">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" placeholder="Enter your username" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                </div>
+
+                <div class="remember-section">
+                    <input type="checkbox" id="remember" name="remember">
+                    <label for="remember" style="margin: 0; cursor: pointer;">Remember me</label>
+                </div>
+
+                <button type="submit" class="login-button">Login</button>
+                <div class="loading" id="loading">Authenticating...</div>
+            </form>
+        </div>
+
+        <!-- Face Login Section -->
+        <div class="login-section" id="faceSection">
+            <div class="form-group">
+                <label for="faceEmail">Email</label>
+                <input type="email" id="faceEmail" name="faceEmail" placeholder="Enter your email" required>
+                <div id="emailError" style="color: #ff4444; font-size: 0.85rem; margin-top: 5px; display: none;"></div>
+            </div>
+            <div class="tab-content" style="text-align: center; padding: 40px 0;">
+                <button type="button" id="faceLoginBtn" onclick="openFaceCaptureLogin()" style="background: none; border: none; cursor: pointer; padding: 0; transition: transform 0.3s; outline: none; box-shadow: none; opacity: 0.5;" disabled onmouseover="if(!this.disabled) this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+                    <svg width="120" height="120" viewBox="0 0 120 120" style="filter: drop-shadow(0 0 20px rgba(255,255,255,0.6));">
+                        <!-- Outer circle border -->
+                        <circle cx="60" cy="60" r="55" fill="none" stroke="white" stroke-width="3" style="filter: drop-shadow(0 0 10px rgba(255,255,255,0.8));"/>
+                        
+                        <!-- Left eye -->
+                        <circle cx="40" cy="45" r="6" fill="white" style="filter: drop-shadow(0 0 8px rgba(255,255,255,0.9));"/>
+                        
+                        <!-- Right eye -->
+                        <circle cx="80" cy="45" r="6" fill="white" style="filter: drop-shadow(0 0 8px rgba(255,255,255,0.9));"/>
+                        
+                        <!-- Smile -->
+                        <path d="M 40 65 Q 60 80 80 65" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" style="filter: drop-shadow(0 0 8px rgba(255,255,255,0.8));"/>
+                    </svg>
+                </button>
+                
+                <p style="margin-top: 20px; color: rgba(255, 255, 255, 0.6); font-size: 0.95rem;">Click to verify your face</p>
+                
+                <div id="faceStatus" style="margin-top: 20px; text-align: center; color: rgba(255, 255, 255, 0.6); font-size: 0.9rem;"></div>
+                <div class="loading" id="faceLoading">Verifying face...</div>
+            </div>
+        </div>
+
+        <div style="margin-top: 30px; text-align: center; color: rgba(255, 255, 255, 0.6); font-size: 0.9rem;">
+            Don't have an account? <a href="/register" style="color: #007bff; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='#0056b3'" onmouseout="this.style.color='#007bff'">Register here</a>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/login.js') }}"></script>
+</body>
+</html>

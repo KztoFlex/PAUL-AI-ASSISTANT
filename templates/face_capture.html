@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Face Capture</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/face_capture.css') }}">
+</head>
+<body>
+    <div class="face-capture-container">
+        <h2>Face Capture</h2>
+        
+        <div id="videoSection">
+            <p style="text-align: center; color: #aaa; font-size: 0.9rem;">Position your face in the center of the frame</p>
+            <div class="video-container">
+                <video id="video" autoplay playsinline></video>
+            </div>
+            <div class="status" id="status">Camera initializing...</div>
+            <div class="button-group">
+                <button class="btn-primary" id="captureBtn" onclick="captureFace()">Capture Face</button>
+                <button class="btn-secondary" id="cancelBtn" onclick="cancelCapture()">Cancel</button>
+            </div>
+        </div>
+        
+        <div id="canvasSection" style="display: none;">
+            <p style="text-align: center; color: #aaa; font-size: 0.9rem;">Captured face image</p>
+            <div class="canvas-container">
+                <canvas id="canvas" width="400" height="300"></canvas>
+            </div>
+            <div class="captured-indicator active">✓ Face captured successfully</div>
+            <div class="button-group">
+                <button class="btn-success" id="confirmBtn" onclick="confirmFace()">Confirm & Continue</button>
+                <button class="btn-secondary" id="retakeBtn" onclick="retakePhoto()">Retake Photo</button>
+            </div>
+        </div>
+        
+        <div id="message" class="message"></div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/face_capture.js') }}"></script>
+</body>
+</html>

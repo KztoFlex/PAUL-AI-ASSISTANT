@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>P.A.U.L. Register</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/register.css') }}">
+</head>
+<body>
+    <div class="register-container">
+        <div class="logo-section">
+            <div class="logo-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" fill="white" viewBox="0 0 16 16">
+                    <path d="M6.5 6a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5h-3z"/>
+                    <path d="M5.5.5a.5.5 0 0 0-1 0V2A2.5 2.5 0 0 0 2 4.5H.5a.5.5 0 0 0 0 1H2v1H.5a.5.5 0 0 0 0 1H2v1H.5a.5.5 0 0 0 0 1H2v1H.5a.5.5 0 0 0 0 1H2A2.5 2.5 0 0 0 4.5 14v1.5a.5.5 0 0 0 1 0V14h1v1.5a.5.5 0 0 0 1 0V14h1v1.5a.5.5 0 0 0 1 0V14h1v1.5a.5.5 0 0 0 1 0V14a2.5 2.5 0 0 0 2.5-2.5h1.5a.5.5 0 0 0 0-1H14v-1h1.5a.5.5 0 0 0 0-1H14v-1h1.5a.5.5 0 0 0 0-1H14v-1h1.5a.5.5 0 0 0 0-1H14A2.5 2.5 0 0 0 11.5 2V.5a.5.5 0 0 0-1 0V2h-1V.5a.5.5 0 0 0-1 0V2h-1V.5a.5.5 0 0 0-1 0V2h-1V.5zm1 4.5h3A1.5 1.5 0 0 1 11 6.5v3A1.5 1.5 0 0 1 9.5 11h-3A1.5 1.5 0 0 1 5 9.5v-3A1.5 1.5 0 0 1 6.5 5z"/>
+                </svg>
+            </div>
+            <h1 class="title">PAUL</h1>
+            <p class="subtitle">Create Your Account</p>
+        </div>
+
+        <div class="error-message" id="errorMessage" {% if error %}style="display: block;"{% endif %}>{{ error }}</div>
+        <div class="success-message" id="successMessage"></div>
+
+        <div class="password-requirements">
+            <strong>Password Requirements:</strong><br>
+            • At least 8 characters long<br>
+            • Mix of uppercase and lowercase letters<br>
+            • At least one number
+        </div>
+
+        <form id="registerForm" method="POST">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" placeholder="Choose a unique username" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Enter a strong password" required>
+            </div>
+
+            <div class="form-group">
+                <label for="confirm_password">Confirm Password</label>
+                <input type="password" id="confirm_password" name="confirm_password" placeholder="Confirm your password" required>
+            </div>
+
+            <div style="background: rgba(0, 123, 255, 0.1); border: 1px solid rgba(0, 123, 255, 0.3); border-radius: 8px; padding: 15px; margin: 20px 0;">
+                <label style="display: flex; align-items: center; cursor: pointer; margin-bottom: 10px;">
+                    <input type="checkbox" id="enableFaceLogin" style="margin-right: 10px; width: 18px; height: 18px; accent-color: #007bff;" onchange="toggleFaceCapture()">
+                    <span style="color: rgba(255, 255, 255, 0.8); font-weight: 500;">Enable Face Recognition Login</span>
+                </label>
+                <p style="color: rgba(255, 255, 255, 0.6); font-size: 0.85rem; margin: 0;">Quick and secure login with your face</p>
+            </div>
+
+            <div id="faceSection" style="display: none; background: rgba(40, 167, 69, 0.1); border: 1px solid rgba(40, 167, 69, 0.3); border-radius: 8px; padding: 15px; margin: 20px 0;">
+                <div id="capturedFaceInfo" style="text-align: center; margin: 10px 0;">
+                    <span id="capturedFaceText" style="color: rgba(255, 255, 255, 0.6);"></span>
+                </div>
+                <button type="button" class="register-button" onclick="openFaceCapture()" style="background: linear-gradient(135deg, #28a745, #218838); margin-top: 0;">Capture Your Face</button>
+            </div>
+
+            <input type="hidden" id="face_data" name="face_data">
+
+            <button type="submit" class="register-button">Create Account</button>
+            <div class="loading" id="loading">Creating account...</div>
+        </form>
+
+        <div class="login-link">
+            Already have an account? <a href="/login">Login here</a>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/register.js') }}"></script>
+</body>
+</html>

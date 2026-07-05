@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Face - P.A.U.L.</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:linear-gradient(135deg,#000,#1a1a1a,#2c2c2c);display:flex;justify-content:center;align-items:center;min-height:100vh;color:#fff}.container{background:linear-gradient(to bottom right,#1a1a1a,#0a0a0a);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:60px 40px;width:100%;max-width:500px;box-shadow:0 25px 50px rgba(0,0,0,.5),0 0 40px rgba(0,123,255,.1);text-align:center}.title{font-size:2rem;font-weight:700;margin-bottom:10px;background:linear-gradient(135deg,#fff,#a8a8a8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}.subtitle{font-size:.95rem;color:rgba(255,255,255,.6);margin-bottom:40px}.face-button{background:none;border:none;cursor:pointer;padding:0;transition:transform .3s;outline:0;box-shadow:none}.face-button:hover{transform:scale(1.1)}.status{margin-top:20px;padding:12px;border-radius:8px;font-size:.9rem}.status.success{background:rgba(81,207,102,.1);border:1px solid rgba(81,207,102,.3);color:#51cf66}.status.error{background:rgba(220,53,69,.1);border:1px solid rgba(220,53,69,.3);color:#ff6b6b}.status.info{background:rgba(0,123,255,.1);border:1px solid rgba(0,123,255,.3);color:#88ccff}.back-link{display:inline-block;margin-top:30px;color:rgba(255,255,255,.6);text-decoration:none;padding:8px 16px;border:1px solid rgba(255,255,255,.2);border-radius:6px;transition:all .3s}.back-link:hover{color:rgba(255,255,255,.9);border-color:rgba(255,255,255,.5)}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">Register Your Face</h1>
+        <p class="subtitle">Click the icon below to capture your face for biometric login</p>
+        
+        <button type="button" class="face-button" onclick="openFaceCapture()">
+            <svg width="120" height="120" viewBox="0 0 120 120" style="filter: drop-shadow(0 0 20px rgba(255,255,255,0.6));">
+                <circle cx="60" cy="60" r="55" fill="none" stroke="white" stroke-width="3" style="filter: drop-shadow(0 0 10px rgba(255,255,255,0.8));"/>
+                <circle cx="40" cy="45" r="6" fill="white" style="filter: drop-shadow(0 0 8px rgba(255,255,255,0.9));"/>
+                <circle cx="80" cy="45" r="6" fill="white" style="filter: drop-shadow(0 0 8px rgba(255,255,255,0.9));"/>
+                <path d="M 40 65 Q 60 80 80 65" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" style="filter: drop-shadow(0 0 8px rgba(255,255,255,0.8));"/>
+            </svg>
+        </button>
+        
+        <p style="margin-top: 20px; color: rgba(255, 255, 255, 0.6); font-size: 0.95rem;">Click to capture your face</p>
+        
+        <div id="status" style="display:none;"></div>
+        
+        <a href="/" class="back-link">Back to Home</a>
+    </div>
+
+    <script>
+        let captureFaceWindow;function openFaceCapture(){const e=document.getElementById("status");e.textContent="Opening face capture...",e.className="status info",e.style.display="block",captureFaceWindow=window.open("/face_capture","faceCapture","width=600,height=700")}window.addEventListener("message",function(e){if(e.origin===window.location.origin&&"FACE_CAPTURED"===e.data.type){const t=e.data.faceData,a=document.getElementById("status");a.textContent="Registering your face...",a.className="status info",a.style.display="block",fetch("/register_face",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({face_data:t})}).then(e=>e.json()).then(e=>{e.success?(a.textContent="✓ "+e.message,a.className="status success",setTimeout(()=>{window.location.href="/"},2e3)):(a.textContent=e.message,a.className="status error")}).catch(e=>{a.textContent="Error during registration. Please try again.",a.className="status error",console.error("Error:",e)})}});
+    </script>
+</body>
+</html>
